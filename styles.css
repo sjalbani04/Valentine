@@ -1,0 +1,114 @@
+/* 💘 Valentine's Site Styles */
+
+/* ---------- Base styles ---------- */
+body {
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe6eb, #ffd6e5);
+    text-align: center;
+    padding-top: 60px;
+    overflow-x: hidden;
+  }
+  
+  /* Soft heart pattern */
+  body::before {
+    content: "💖 💕 💘 💗 💞";
+    position: fixed;
+    inset: 0;
+    opacity: 0.08;
+    font-size: 6rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    pointer-events: none;
+    z-index: -1;
+  }
+  
+  /* ---------- Text ---------- */
+  h1 {
+    font-size: 2.6rem;
+    color: #d6336c;
+    margin-bottom: 10px;
+  }
+  
+  p {
+    font-size: 1.25rem;
+    color: #444;
+  }
+  
+  /* ---------- Animations ---------- */
+  .screen {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  .screen.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+  
+  /* ---------- GIF containers ---------- */
+  .cat {
+    width: 280px;
+    height: 280px;
+    margin: 25px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Bigger final GIF */
+  .final-cat {
+    width: 360px;
+    height: 360px;
+  }
+  
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  
+  /* ---------- Buttons ---------- */
+  button {
+    padding: 15px 35px;
+    margin: 12px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+  
+  .next-btn {
+    background: linear-gradient(135deg, #ff69b4, #ff85c2);
+    color: white;
+  }
+  
+  #yes {
+    background: linear-gradient(135deg, #4caf50, #6fdc8c);
+    color: white;
+  }
+  
+  #no {
+    background: linear-gradient(135deg, #f44336, #ff6f61);
+    color: white;
+  }
+  
+  /* ---------- Popup card ---------- */
+  .popup {
+    background: white;
+    width: 90%;
+    max-width: 420px;
+    margin: 50px auto;
+    padding: 35px 30px;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    display: none;
+  }

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Valentine 💘</title>
+
+    <!-- External CSS file -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- SCREEN 1 -->
+    <div id="screen1" class="screen show">
+      <div class="cat">
+        <iframe src="https://tenor.com/embed/9936866860041268085"></iframe>
+      </div>
+      <button class="next-btn" id="next">Click this button please!!! ;)</button>
+    </div>
+
+    <!-- SCREEN 2 -->
+    <div class="popup screen" id="popup">
+      <h1>Will you be my Valentine? 💘</h1>
+
+      <div class="cat">
+        <iframe src="https://tenor.com/embed/1342361084317826261"></iframe>
+      </div>
+
+      <div>
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+      </div>
+    </div>
+
+    <script>
+      const nextBtn = document.getElementById("next");
+      const screen1 = document.getElementById("screen1");
+      const popup = document.getElementById("popup");
+
+      const yesBtn = document.getElementById("yes");
+      const noBtn = document.getElementById("no");
+
+      let noClicks = 0;
+
+      const noTexts = [
+        "No",
+        "Are you sure?",
+        "Really sure?",
+        "Think again",
+        "Keep Trying.",
+        "Last chance!",
+        "Too bad, only one option left ;)",
+      ];
+
+      function transition(from, to) {
+        from.classList.remove("show");
+        setTimeout(() => {
+          from.style.display = "none";
+          to.style.display = "block";
+          setTimeout(() => to.classList.add("show"), 50);
+        }, 500);
+      }
+
+      nextBtn.addEventListener("click", () => {
+        transition(screen1, popup);
+      });
+
+      noBtn.addEventListener("click", () => {
+        noClicks++;
+        noBtn.textContent = noTexts[Math.min(noClicks, noTexts.length - 1)];
+        yesBtn.style.transform = `scale(${1 + noClicks * 0.2})`;
+      });
+
+      yesBtn.addEventListener("click", () => {
+        document.body.innerHTML = `
+          <div class="screen show">
+            <h1>YIPPIEEE</h1>
+            <p>My Valentine Forevaaa!!!!</p>
+
+            <div class="cat final-cat">
+              <iframe src="https://tenor.com/embed/25169380"></iframe>
+            </div>
+
+            <p>I love you honeybuns ❤️❗</p>
+          </div>
+        `;
+      });
+    </script>
+  </body>
+</html>
